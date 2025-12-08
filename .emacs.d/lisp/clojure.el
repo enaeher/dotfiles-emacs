@@ -5,14 +5,14 @@
   :ensure t
   :config (require 'flycheck-clj-kondo)
   :init (progn
-	  (add-hook 'clojure-mode-hook 'turn-on-eldoc-mode)
+          (add-hook 'clojure-mode-hook 'turn-on-eldoc-mode)
           (add-hook 'clojure-mode-hook 'flycheck-mode)))
 
 (use-package paredit
   :ensure t
   :init (progn
-	  (add-hook 'clojure-mode-hook (lambda () (paredit-mode 1)))
-	  (add-hook 'cider-repl-mode-hook (lambda () (paredit-mode 1)))))
+          (add-hook 'clojure-mode-hook (lambda () (paredit-mode 1)))
+          (add-hook 'cider-repl-mode-hook (lambda () (paredit-mode 1)))))
 
 (use-package cider
   :ensure t
@@ -36,3 +36,15 @@
         (rename-buffer ns)))))
 
 (add-hook 'clojure-mode-hook 'rename-buffer-to-ns)
+
+(use-package lsp-mode
+  :ensure t
+  :hook ((clojure-mode . lsp)
+         (clojurec-mode . lsp)
+         (clojurescript-mode . lsp))
+  :config
+  (dolist (m '(clojure-mode
+               clojurec-mode
+               clojurescript-mode
+               clojurex-mode))
+     (add-to-list 'lsp-language-id-configuration `(,m . "clojure"))))

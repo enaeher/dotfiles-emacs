@@ -150,15 +150,11 @@
 
 (load custom-file :noerror)
 
-(use-package shortcut-backend
-  :load-path "~/shortcut/backend/tools/elisp"
-  :if (file-exists-p "~/shortcut/backend/tools/elisp")
-  :hook (clojure-mode . shortcut-backend-font-lock)
-  :bind (("C-c C-r" . shortcut-backend-goto-defresource)
-         ("C-c a" . shortcut-backend-insert-co-authored-by)
-         ("C-c l" . shortcut-backend-insert-shortcut-story-url))
-  :config (shortcut-backend-enable-matcher-combinator-test-output-colors))
-
 (use-package expand-region
   :ensure t
   :bind (("M-="  . er/expand-region)))
+
+;; (use-package eca
+;;   :ensure t)
+
+(add-hook 'prog-mode-hook #'display-line-numbers-mode)

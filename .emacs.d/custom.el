@@ -9,7 +9,7 @@
  '(beacon-blink-delay 0)
  '(browse-url-browser-function 'eww-browse-url)
  '(case-fold-search t)
- '(cider-clojure-cli-global-aliases ":sc")
+ '(cider-clojure-cli-global-aliases ":cider:dev:test")
  '(cider-eldoc-display-context-dependent-info t)
  '(cider-prompt-for-symbol nil)
  '(cider-repl-display-help-banner nil)
@@ -174,6 +174,7 @@
  '(default-input-method "rfc1345")
  '(desktop-save-mode t)
  '(diary-entry-marker 'font-lock-variable-name-face)
+ '(eca-extra-args '("--log-level=debug"))
  '(ecb-options-version "2.32")
  '(emms-mode-line-icon-image-cache
    '(image :type xpm :ascent center :data
@@ -199,6 +200,8 @@
  '(indent-tabs-mode nil)
  '(js-indent-level 2)
  '(linum-format " %3d ")
+ '(lsp-enable-snippet nil)
+ '(lsp-headerline-breadcrumb-enable t)
  '(magit-diff-use-overlays nil)
  '(magit-use-overlays nil)
  '(main-line-separator-style 'chamfer)
@@ -215,16 +218,12 @@
  '(org-babel-load-languages '((lisp . t) (emacs-lisp . t)))
  '(org-src-fontify-natively t)
  '(package-selected-packages
-   '(ample-zen-theme cider color-theme-sanityinc-tomorrow
-                     command-log-mode company-emoji counsel-projectile
-                     diminish distinguished-theme expand-region
-                     flycheck-clj-kondo flycheck-joker
-                     flycheck-pos-tip forge git-link git-timemachine
-                     graphql-mode ibuffer-vc macrostep-geiser
-                     org-journal paredit-everywhere pbcopy
-                     rainbow-delimiters sibilant-mode slime
-                     typescript-mode undo-tree use-package web-mode
-                     wordsmith-mode ws-butler yaml-mode))
+   '(cider company-emoji counsel-projectile diminish eca edn
+           expand-region flycheck-clj-kondo flycheck-joker
+           flycheck-pos-tip forge git-link git-timemachine ibuffer-vc
+           kkp macrostep-geiser paredit pbcopy quelpa
+           quelpa-use-package radar rainbow-delimiters request slime
+           string-inflection undo-tree web-mode ws-butler yaml-mode))
  '(pivotal-api-token "3a12708b2d368bd4028501f65412f4ef")
  '(projectile-global-mode t)
  '(projectile-project-root-files-bottom-up
